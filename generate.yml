@@ -7,21 +7,21 @@
     - name: Generate LXC containers TF file
       ansible.builtin.template:
         src: templates/lxc_containers.tf.j2
-        dest: "{{ playbook_dir }}/lxc_containers.tf"
+        dest: "{{ playbook_dir }}/terraform/lxc_containers.tf"
       delegate_to: localhost
       when: lxc_containers is defined
 
     - name: Generate VMs TF file
       ansible.builtin.template:
         src: templates/virtual_machines.tf.j2
-        dest: "{{ playbook_dir }}/virtual_machines.tf"
+        dest: "{{ playbook_dir }}/terraform/virtual_machines.tf"
       delegate_to: localhost
       when: vms is defined
 
     - name: Run tofu plan
       ansible.builtin.command:
         cmd: tofu plan -no-color
-        chdir: "{{ playbook_dir }}"
+        chdir: "{{ playbook_dir }}/terraform"
       delegate_to: localhost
       register: tofu_plan
       changed_when: false

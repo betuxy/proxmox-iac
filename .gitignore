@@ -1,18 +1,18 @@
 # Sensitive credentials
-terraform.tfvars
+terraform/terraform.tfvars
 
 # Terraform state (contains full infra details)
-*.tfstate
-*.tfstate.backup
-.terraform.tfstate.lock.info
+terraform/*.tfstate
+terraform/*.tfstate.backup
+terraform/.terraform.tfstate.lock.info
 
 # Generated TF files (rebuilt by generate.yml)
-lxc_containers.tf
-virtual_machines.tf
-imports.tf
+terraform/lxc_containers.tf
+terraform/virtual_machines.tf
+terraform/imports.tf
 
 # Provider cache and venv
-.terraform/
+terraform/.terraform/
 venv/
 
 # Ansible logs
