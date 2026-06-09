@@ -1,0 +1,31 @@
+---
+- name: Generate OpenTofu configuration from host_vars
+  hosts: all
+  gather_facts: false
+
+  tasks:
+    - name: Generate LXC containers TF file
+      ansible.builtin.template:
+        src: templates/lxc_containers.tf.j2
+        dest: "{{ playbook_dir }}/lxc_containers.tf"
+      delegate_to: localhost
+      when: lxc_containers is defined
+
+    - name: Generate VMs TF file
+      ansible.builtin.template:
+        src: templates/virtual_machines.tf.j2
+        dest: "{{ playbook_dir }}/virtual_machines.tf"
+      delegate_to: localhost
+      when: vms is defined
+
+    - name: Run tofu plan
+      ansible.builtin.command:
+        cmd: tofu plan -no-color
+        chdir: "{{ playbook_dir }}"
+      delegate_to: localhost
+      register: tofu_plan
+      changed_when: false
+
+    - name: Show plan output
+      ansible.builtin.debug:
+        msg: "{{ tofu_plan.stdout_lines }}"

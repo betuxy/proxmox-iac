@@ -1,0 +1,55 @@
+lxc_containers:
+  # Minimal container (DHCP, 1 core, 512 MB RAM — all defaults)
+  - name: myapp
+    vm_id: 100
+    hostname: myapp
+    disk:
+      datastore_id: local-lvm
+      size: 8
+
+  # Container with static IP, extra RAM, Docker support
+  - name: docker_host
+    vm_id: 101
+    unprivileged: true
+    hostname: docker-host
+    os_type: debian
+    memory:
+      dedicated: 4096
+      swap: 1024
+    cpu:
+      cores: 4
+    disk:
+      datastore_id: local-lvm
+      size: 40
+    network:
+      mac_address: "BC:24:11:AA:BB:CC"
+      ip: "192.168.1.10/24"
+      gateway: "192.168.1.1"
+      firewall: true
+    features:
+      nesting: true          # required for Docker
+
+  # Container with a bind mount from the host
+  - name: myservice
+    vm_id: 102
+    unprivileged: true
+    hostname: myservice
+    os_type: debian
+    memory:
+      dedicated: 2048
+      swap: 512
+    disk:
+      datastore_id: local-lvm
+      size: 20
+    network:
+      mac_address: "BC:24:11:DD:EE:FF"
+      firewall: true
+    features:
+      nesting: true
+    mount_points:
+      - volume: /mnt/data        # host path
+        path: /data              # path inside container
+        read_only: true
+    lifecycle:
+      ignore_changes:
+        - mount_point            # bind mounts require root@pam, not API token

@@ -1,0 +1,4 @@
+all:
+  hosts:
+    your_node:           # replace with your Proxmox node name
+      ansible_connection: local
